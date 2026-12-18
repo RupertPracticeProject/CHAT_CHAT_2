@@ -14,8 +14,13 @@ using namespace std::chrono;
     env var start
 */
 
-const int connectionMax = 500;
-const int buffSize = 1000;
+namespace env
+{
+    const int connectionMax = 500;
+    const int buffSize = 1000;
+}
+
+
 
 /*
     env var end
@@ -56,9 +61,17 @@ int main()
         return 0;
     }    
     
-    char buff[buffSize];
-    recv(soc, buff, buffSize, 0);
+    
+    wchar_t buffer[100];
     
     
+    recv(soc, (char*)buffer, 100, 0);
+    
+    
+    
+    Say(wstring(buffer));         
+    
+    Say(L"Client 結束...\r\n");         
+    system("pause");
     return 0;
 }

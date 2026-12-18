@@ -7,6 +7,7 @@
 #include <chrono>
 #include <map>
 
+
 using namespace std;
 using namespace Gdiplus;
 using namespace std::chrono;
@@ -15,9 +16,10 @@ using namespace std::chrono;
     env var start
 */
 
-const int connectionMax = 500;
-const int buffSize = 1000;
-
+namespace env{
+    const int connectionMax = 500;
+    const int buffSize = 1000;
+}
 /*
     env var end
 */
@@ -41,6 +43,9 @@ wstring ServingFunction(long long int id, SOCKET * socPtr)
 
 int main()
 {
+    
+    
+    
     Say(L"Server 啟動...\r\n");
     WSADATA data = {0};
     auto version = MAKEWORD(2,2);
@@ -81,9 +86,24 @@ int main()
         return 0;
     }
     
-    thread servingTask(ServingFunction,1,&soc);
-    servingTask.join();
+    /* to be deleted */   
+    
+    SOCKET servingSoc = accept(soc, 0, 0);   
+    
+    wchar_t buffer[]=L"我是趙昱普❤️❤️➡️";
+    
+    Say(to_wstring((int)sizeof(buffer)));
+    
+    
+    send(servingSoc, (char*)(buffer), sizeof(buffer), 0);   
+    
+    
+    
+    
+    /* to be deleted */   
+    
     
     Say(L"Server 結束...\r\n");      
+    system("pause");
     return 0;
-}
+}   
