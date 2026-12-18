@@ -16,7 +16,7 @@ using namespace std::chrono;
 */
 
 const int connectionMax = 500;
-
+const int buffSize = 1000;
 
 /*
     env var end
