@@ -61,15 +61,11 @@ int main()
         return 0;
     }    
     
+    wchar_t buffer[1000];
     
-    wchar_t buffer[100];
-    
-    
-    recv(soc, (char*)buffer, 100, 0);
-    
-    
-    
-    Say(wstring(buffer));         
+    recv(soc, (char*)buffer, 1000, 0);
+    Say(wstring(buffer));
+       
     
     Say(L"Client 結束...\r\n");         
     system("pause");

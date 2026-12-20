@@ -27,23 +27,14 @@ namespace env{
 bool serverUp = true;
 
 
-wstring ServingFunction(long long int id, SOCKET * socPtr)
-{
-    
-    SOCKET servingSoc = accept(*socPtr, 0, 0);    
-    if(servingSoc == INVALID_SOCKET)
-    {
-        Say(to_wstring(id) + wstring(L" Accept 有問題"));
-        WSACleanup();
-        closesocket(servingSoc);
-        return L"Server function 異常";
-    }
+wstring ServingFunction(SOCKET * servingSocPtr, int id)
+{   
+    send(*servingSocPtr, (char*)(L"哈哈💕💕💕"), 1000, 0);
     return L"Server function 關閉";   
 }
 
 int main()
-{
-    
+{ 
     
     
     Say(L"Server 啟動...\r\n");
@@ -86,21 +77,33 @@ int main()
         return 0;
     }
     
-    /* to be deleted */   
     
-    SOCKET servingSoc = accept(soc, 0, 0);   
+    vector<SOCKET> servingSocs;
+    vector<thread> servingTasks;
     
-    wchar_t buffer[]=L"我是趙昱普❤️❤️➡️";
+    int id = 0;
+    while(1)
+    {
+        servingSocs.push_back(accept(soc, 0, 0));
+        if(servingSocs[id] == INVALID_SOCKET)
+        {
+            Say(L"Accept Socket 有問題, id : " + to_wstring((int)id));
+            closesocket(servingSocs[id]);
+            servingSocs.erase(servingSocs.begin() + id);
+        }
+        else
+        {
+            servingTasks.push_back(thread(ServingFunction,&servingSocs[id], id));            
+            id ++ ;
+        }
+        
+    }
+        
+    for(int i = 0; i < servingTasks.size(); ++i)
+    {
+        servingTasks[i].join();
+    }
     
-    Say(to_wstring((int)sizeof(buffer)));
-    
-    
-    send(servingSoc, (char*)(buffer), sizeof(buffer), 0);   
-    
-    
-    
-    
-    /* to be deleted */   
     
     
     Say(L"Server 結束...\r\n");      
