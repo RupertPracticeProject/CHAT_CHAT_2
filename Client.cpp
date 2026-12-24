@@ -8,6 +8,36 @@
 using namespace std;
 using namespace Gdiplus;
 using namespace std::chrono;
+SOCKET soc;
+
+LRESULT CALLBACK WndProc(HWND handle, UINT message, WPARAM wparam, LPARAM lparam)
+{
+    switch(message)
+    {
+        case WM_DESTROY:
+        {
+            goto END;
+        }
+        case WM_COMMAND:
+        {
+            switch(HIWORD(wparam))
+            {
+                case BN_CLICKED:
+                {
+                    wchar_t buffer[1000];    
+                    recv(soc, (char*)buffer, 1000, 0);
+                    Say(wstring(buffer));
+                    break;                    
+                }
+            }
+            break;
+        }
+    }
+    return DefWindowProc(handle, message, wparam, lparam);
+    END:
+        PostQuitMessage(0);
+        return 0;
+}
 
 
 /*
@@ -18,6 +48,8 @@ namespace env
 {
     const int connectionMax = 500;
     const int buffSize = 1000;
+    const int defaultWinWidth = 1000;
+    const int defaultWinHeight = 500;
 }
 
 
@@ -29,6 +61,47 @@ namespace env
 
 int main()
 {
+    WNDCLASS wndClass = {0};
+    wndClass.lpszClassName = L"MainFrame";
+    wndClass.lpfnWndProc = WndProc;
+    wndClass.hbrBackground = (HBRUSH)2;
+    wndClass.style = CS_HREDRAW | CS_VREDRAW;
+    RegisterClass(&wndClass);    
+    HWND baseWin = CreateWindow(
+        L"MainFrame",
+        L"",
+        WS_OVERLAPPED | WS_VISIBLE | WS_SYSMENU,
+        CW_USEDEFAULT,
+        CW_USEDEFAULT,
+        env::defaultWinWidth,
+        env::defaultWinHeight,
+        NULL,
+        NULL,
+        NULL,
+        NULL
+    );
+    HWND btn = CreateWindow(
+        L"Button",
+        L"按我😆😆",
+        WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+        100,
+        300,
+        100,
+        30,
+        baseWin,
+        NULL,
+        NULL,
+        NULL
+    );
+    
+    HFONT hFont = CreateFont(
+        15,15,1,
+        0,0,0,0,0,
+        1,1,1,1,1,
+        L"Segoe UI Emoji"
+    );
+    SendMessage(btn, WM_SETFONT, (WPARAM)hFont, TRUE);
+    
     Say(L"Client 啟動...\r\n");
     WSADATA data = {0};
     auto version = MAKEWORD(2,2);
@@ -39,7 +112,7 @@ int main()
         return 0;
     }
     
-    SOCKET soc = socket(AF_INET, SOCK_STREAM, 0);
+    soc = socket(AF_INET, SOCK_STREAM, 0);
     if(soc == INVALID_SOCKET)
     {
         Say(L"socket up 有問題");
@@ -61,10 +134,9 @@ int main()
         return 0;
     }    
     
-    wchar_t buffer[1000];
     
-    recv(soc, (char*)buffer, 1000, 0);
-    Say(wstring(buffer));
+    
+    for(MSG msg; GetMessage(&msg, NULL, 0, 0) > 0; TranslateMessage(&msg), DispatchMessage(&msg));
        
     
     Say(L"Client 結束...\r\n");         

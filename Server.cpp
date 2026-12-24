@@ -82,7 +82,7 @@ int main()
     vector<thread> servingTasks;
     
     int id = 0;
-    while(1)
+    while(true)
     {
         servingSocs.push_back(accept(soc, 0, 0));
         if(servingSocs[id] == INVALID_SOCKET)
