@@ -49,7 +49,13 @@ namespace env
     const int connectionMax = 500;
     const int buffSize = 1000;
     const int defaultWinWidth = 1000;
-    const int defaultWinHeight = 500;
+    const int defaultWinHeight = 500;    
+    HFONT hFont = CreateFont(
+        30, 30,1,
+        0,1,2,0,0,
+        1,1,1,1,1,
+        L"Segoe UI Emoji"
+    );
 }
 
 
@@ -80,27 +86,21 @@ int main()
         NULL,
         NULL
     );
-    HWND btn = CreateWindow(
+    HWND sendBtn = CreateWindow(
         L"Button",
-        L"按我😆😆",
-        WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        100,
-        300,
-        100,
-        30,
+        L"送出➡️",
+        WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON | SS_CENTER,
+        (env::defaultWinWidth)/2-100,
+        (env::defaultWinWidth)/2-100,
+        200,
+        60,
         baseWin,
         NULL,
         NULL,
         NULL
-    );
+    );    
     
-    HFONT hFont = CreateFont(
-        15,15,1,
-        0,0,0,0,0,
-        1,1,1,1,1,
-        L"Segoe UI Emoji"
-    );
-    SendMessage(btn, WM_SETFONT, (WPARAM)hFont, TRUE);
+    SendMessage(sendBtn, WM_SETFONT, (WPARAM)(env::hFont), TRUE);
     
     Say(L"Client 啟動...\r\n");
     WSADATA data = {0};
