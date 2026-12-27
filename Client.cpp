@@ -10,6 +10,8 @@ using namespace Gdiplus;
 using namespace std::chrono;
 SOCKET soc;
 
+#define SEND_BUTTON 1001
+
 LRESULT CALLBACK WndProc(HWND handle, UINT message, WPARAM wparam, LPARAM lparam)
 {
     switch(message)
@@ -24,9 +26,16 @@ LRESULT CALLBACK WndProc(HWND handle, UINT message, WPARAM wparam, LPARAM lparam
             {
                 case BN_CLICKED:
                 {
-                    wchar_t buffer[1000];    
-                    recv(soc, (char*)buffer, 1000, 0);
-                    Say(wstring(buffer));
+                    switch(LOWORD(wparam))
+                    {
+                        case SEND_BUTTON:
+                        {
+                            wchar_t buffer[1000];    
+                            recv(soc, (char*)buffer, 1000, 0);
+                            Say(wstring(buffer));                        
+                            break;                            
+                        }                        
+                    }
                     break;                    
                 }
             }
@@ -51,8 +60,8 @@ namespace env
     const int defaultWinWidth = 1000;
     const int defaultWinHeight = 500;    
     HFONT hFont = CreateFont(
-        30, 30,1,
-        0,1,2,0,0,
+        30, 30,0,
+        0,0,0,0,0,
         1,1,1,1,1,
         L"Segoe UI Emoji"
     );
@@ -90,17 +99,33 @@ int main()
         L"Button",
         L"送出➡️",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON | SS_CENTER,
-        (env::defaultWinWidth)/2-100,
-        (env::defaultWinWidth)/2-100,
-        200,
-        60,
+        (env::defaultWinWidth)/12*10,
+        (env::defaultWinHeight)/12*10,
+        (env::defaultWinWidth)/7,
+        (env::defaultWinHeight)/7,
+        baseWin,
+        reinterpret_cast<HMENU>(SEND_BUTTON),
+        NULL,
+        NULL
+    );    
+    HWND inputTextBox = CreateWindow(
+        L"Edit",
+        L"",
+        WS_CHILD | WS_VISIBLE | ES_MULTILINE | ES_AUTOVSCROLL,
+        (env::defaultWinWidth)/12,
+        (env::defaultWinHeight)/12*10,
+        (env::defaultWinWidth)/10*7,
+        (env::defaultWinHeight)/7,
         baseWin,
         NULL,
         NULL,
         NULL
     );    
-    
     SendMessage(sendBtn, WM_SETFONT, (WPARAM)(env::hFont), TRUE);
+    SendMessage(inputTextBox, WM_SETFONT, (WPARAM)(env::hFont), TRUE);
+    
+    
+    
     
     Say(L"Client 啟動...\r\n");
     WSADATA data = {0};
