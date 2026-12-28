@@ -62,7 +62,7 @@ namespace env
     const int defaultWinWidth = 1000;
     const int defaultWinHeight = 500;    
     HFONT hFont = CreateFont(
-        30, 30,0,
+        defaultWinWidth/40, defaultWinHeight/20,0,
         0,0,0,0,0,
         1,1,1,1,1,
         L"Segoe UI Emoji"
