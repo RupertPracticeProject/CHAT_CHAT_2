@@ -14,3 +14,5 @@ g++ -o Client.exe Client.cpp -static -static-libgcc -static-libstdc++ -lmsimg32 
 -L"Include" -I"Include"
 set "TMP=%tmpbk%"
 set "PATH=%pathbk%"
+@echo on
+echo finished
