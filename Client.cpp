@@ -1,4 +1,6 @@
 #define UNICODE
+#define SEND_BUTTON 1001
+
 #include <Windows.h>
 #include <thread>
 #include <Gdiplus.h>
@@ -10,7 +12,7 @@ using namespace Gdiplus;
 using namespace std::chrono;
 SOCKET soc;
 
-#define SEND_BUTTON 1001
+
 
 LRESULT CALLBACK WndProc(HWND handle, UINT message, WPARAM wparam, LPARAM lparam)
 {
@@ -148,7 +150,7 @@ int main()
     
     sockaddr_in addr = {0};
     addr.sin_family = AF_INET;
-    addr.sin_port = htons(5500);
+    addr.sin_port = htons(55003);
     addr.sin_addr.s_addr = inet_addr("127.0.0.1");
     
     if(connect(soc, reinterpret_cast<SOCKADDR*>(&addr), sizeof(addr)) != 0)
